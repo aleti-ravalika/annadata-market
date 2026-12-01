@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Annadata Market</title>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;700&family=Noto+Sans+Telugu:wght@400;700&family=Noto+Sans+Devanagari:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f7ef;--surface:#fff;--ink:#1e2a1c;--muted:#52614d;--green:#2e6b34;--green-ink:#fff;--sun:#f0b429;--line:#cfdac4;--chip:#e3ecd8;--wa:#1f8f4a;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121a12;--surface:#1b261b;--ink:#eaf1e4;--muted:#a9b9a1;--green:#6fbf73;--green-ink:#0f1a10;--line:#2c3b2b;--chip:#243324;--wa:#6fbf73;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121a12;--surface:#1b261b;--ink:#eaf1e4;--muted:#a9b9a1;--green:#6fbf73;--green-ink:#0f1a10;--line:#2c3b2b;--chip:#243324;--wa:#6fbf73;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Noto Sans Telugu','Noto Sans Devanagari','Mukta',system-ui,sans-serif;font-size:19px;line-height:1.55}
+h1,h2,h3{margin:0;line-height:1.25}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 0}
+.logo{font-weight:700;font-size:23px}
+.langs{display:flex;gap:6px}
+.langs button{border:2px solid var(--green);background:var(--surface);border-radius:10px;padding:8px 14px;min-height:46px;cursor:pointer;font-weight:700}
+.langs button[aria-pressed="true"]{background:var(--green);color:var(--green-ink)}
+.hero{padding:18px 0 8px}
+.hero h1{font-size:clamp(28px,6vw,46px);font-weight:700;max-width:20ch}
+.hero p{color:var(--muted);margin:10px 0 18px;font-size:20px}
+.big{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:420px;min-height:60px;border:0;border-radius:14px;background:var(--sun);color:#2a1d00;font-weight:700;font-size:22px;cursor:pointer}
+.search{display:flex;gap:8px;margin:20px 0 4px}
+.search input{flex:1;min-width:0;min-height:54px;padding:10px 14px;border:2px solid var(--line);border-radius:12px;background:var(--surface)}
+.mic{min-width:54px;min-height:54px;border:2px solid var(--green);background:var(--surface);border-radius:12px;font-size:24px;cursor:pointer}
+.mic.on{background:var(--sun)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0}
+.chip{flex:none;border:0;background:var(--chip);padding:10px 16px;min-height:48px;border-radius:99px;cursor:pointer;font-size:18px}
+.chip[aria-pressed="true"]{background:var(--green);color:var(--green-ink);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;padding:8px 0 36px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.pic{height:96px;display:grid;place-items:center;font-size:54px;background:var(--chip)}
+.body{padding:14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.body h3{font-size:21px}
+.price{font-weight:700;font-size:26px}
+.price small{font-weight:400;color:var(--muted);font-size:17px}
+.meta{color:var(--muted);font-size:17px}
+.cta{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto;padding-top:8px}
+.cta a{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:10px;text-decoration:none;font-weight:700;font-size:18px}
+.call{background:var(--green);color:var(--green-ink)}
+.wa{border:2px solid var(--wa);color:var(--wa)}
+.empty{grid-column:1/-1;padding:28px;text-align:center;color:var(--muted);border:2px dashed var(--line);border-radius:14px}
+dialog{border:0;border-radius:16px;padding:20px;width:min(480px,95vw);background:var(--surface);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+label{display:block;font-weight:700;margin-top:14px}
+label input,label select{display:block;width:100%;min-height:54px;margin-top:5px;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);font-weight:400}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.actions{display:grid;grid-template-columns:1fr 2fr;gap:10px;margin-top:20px}
+.actions button{min-height:56px;border:0;border-radius:12px;font-weight:700;font-size:20px;cursor:pointer}
+.cancel{background:var(--chip)}
+.go{background:var(--green);color:var(--green-ink)}
+.how{background:var(--surface);border-top:1px solid var(--line);padding:26px 0}
+.how .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.how div{font-size:20px;font-weight:700}
+.how span{display:block;font-size:34px}
+footer{padding:18px 0 28px;color:var(--muted);font-size:15px}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--green);color:var(--green-ink);padding:14px 24px;border-radius:12px;font-weight:700;display:none;z-index:9}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="logo">🌾 Annadata Market</div>
+    <div class="langs" role="group" aria-label="Language">
+      <button data-l="te">తెలుగు</button><button data-l="hi">हिन्दी</button><button data-l="en">English</button>
+    </div>
+  </div>
+  <section class="hero">
+    <h1 data-t="tag"></h1>
+    <p data-t="sub"></p>
+    <button class="big" id="sell">➕ <span data-t="sell"></span></button>
+    <div class="search">
+      <input id="q" type="search" data-p="search" aria-label="Search">
+      <button class="mic" id="mic" aria-label="Speak" hidden>🎤</button>
+    </div>
+    <div class="chips" id="chips" role="group"></div>
+  </section>
+  <main class="grid" id="grid" aria-live="polite"></main>
+</div>
+
+<section class="how"><div class="wrap">
+  <div><span>📝</span><b data-t="s1"></b></div>
+  <div><span>📞</span><b data-t="s2"></b></div>
+  <div><span>💰</span><b data-t="s3"></b></div>
+</div></section>
+<div class="wrap"><footer data-t="foot"></footer></div>
+<div id="toast"></div>
+
+<dialog id="dlg">
+  <h2 data-t="sell"></h2>
+  <form id="f" method="dialog">
+    <label><span data-t="lname"></span><input name="name" required maxlength="40"></label>
+    <label><span data-t="ltype"></span><select name="cat" id="catsel"></select></label>
+    <div class="row">
+      <label><span data-t="lprice"></span><input name="price" type="number" inputmode="numeric" min="1" required></label>
+      <label><span data-t="lunit"></span><select name="unit" id="unitsel"></select></label>
+    </div>
+    <label><span data-t="lqty"></span><input name="qty" required maxlength="20"></label>
+    <div class="row">
+      <label><span data-t="lfarmer"></span><input name="farmer" required maxlength="30"></label>
+      <label><span data-t="lplace"></span><input name="place" required maxlength="30"></label>
+    </div>
+    <label><span data-t="lphone"></span><input name="phone" type="tel" inputmode="numeric" required pattern="[0-9]{10}" maxlength="10"></label>
+    <div class="actions"><button type="button" class="cancel" id="cancel" data-t="cancel"></button><button class="go" type="submit" data-t="post"></button></div>
+  </form>
+</dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+/* PASTE your Supabase publishable (anon) key between the quotes below */
+const SUPABASE_URL="https://kmgxngtqaoemduzhfwsb.supabase.co";
+const SUPABASE_KEY="sb_publishable_AFwT-3fP8x75pXEBCspQMw_MTyfl9tf";
+const T={
+en:{tag:"Sell your crops directly. No middlemen.",sub:"Post what you grow. Buyers will call you.",sell:"Sell your product",search:"Search",all:"All",
+ none:"No listings yet. Be the first to sell!",fail:"Could not post. Check internet and try again.",empty:"Nothing found. Try another word.",per:"per",avail:"available",call:"📞 Call",s1:"1. Post your product",s2:"2. Buyers call you",s3:"3. You set the price. Get paid directly.",
+ foot:"Annadata Market. Farmers sell directly to buyers.",lname:"What are you selling?",ltype:"Type",lprice:"Price (₹)",lunit:"Sold per",lqty:"How much do you have?",
+ lfarmer:"Your name",lplace:"Village",lphone:"Phone number (10 digits)",cancel:"Cancel",post:"Post it",done:"Posted!",hi:"Hi, I am interested in your",
+ cat:{crops:"Crops",fruits:"Fruits",veg:"Vegetables",dairy:"Dairy",seeds:"Seeds & plants",tools:"Equipment",other:"Other"},
+ unit:{kg:"kg",quintal:"quintal",litre:"litre",dozen:"dozen",piece:"piece"},sp:"en-IN"},
+te:{tag:"మీ పంటను నేరుగా అమ్మండి. దళారులు లేరు.",sub:"మీరు పండించినది పోస్ట్ చేయండి. కొనేవారు మీకు ఫోన్ చేస్తారు.",sell:"మీ ఉత్పత్తిని అమ్మండి",search:"వెతకండి",all:"అన్నీ",
+ none:"ఇంకా ఏమీ లేవు. మొదట మీరే అమ్మండి!",fail:"పోస్ట్ కాలేదు. ఇంటర్నెట్ చూసి మళ్లీ ప్రయత్నించండి.",empty:"ఏమీ దొరకలేదు. వేరే పదం వెతకండి.",per:"ప్రతి",avail:"ఉంది",call:"📞 ఫోన్ చేయండి",s1:"1. మీ ఉత్పత్తిని పోస్ట్ చేయండి",s2:"2. కొనేవారు మీకు ఫోన్ చేస్తారు",s3:"3. ధర మీరే నిర్ణయించండి. డబ్బు నేరుగా పొందండి.",
+ foot:"అన్నదాత మార్కెట్. రైతులు నేరుగా కొనుగోలుదారులకు అమ్ముతారు.",lname:"మీరు ఏమి అమ్ముతున్నారు?",ltype:"రకం",lprice:"ధర (₹)",lunit:"ఏ కొలతకు",lqty:"ఎంత ఉంది?",
+ lfarmer:"మీ పేరు",lplace:"గ్రామం",lphone:"ఫోన్ నంబర్ (10 అంకెలు)",cancel:"రద్దు",post:"పోస్ట్ చేయండి",done:"పోస్ట్ అయింది!",hi:"నమస్కారం, నాకు మీ ఈ ఉత్పత్తి కావాలి:",
+ cat:{crops:"పంటలు",fruits:"పండ్లు",veg:"కూరగాయలు",dairy:"పాల ఉత్పత్తులు",seeds:"విత్తనాలు, మొక్కలు",tools:"పరికరాలు",other:"ఇతరాలు"},
+ unit:{kg:"కిలో",quintal:"క్వింటాల్",litre:"లీటరు",dozen:"డజను",piece:"ఒకటి"},sp:"te-IN"},
+hi:{tag:"अपनी फसल सीधे बेचें। कोई बिचौलिया नहीं।",sub:"जो उगाते हैं वह डालें। खरीदार आपको फोन करेंगे।",sell:"अपना माल बेचें",search:"खोजें",all:"सभी",
+ none:"अभी कोई माल नहीं है। सबसे पहले आप बेचें!",fail:"डाल नहीं सका। इंटरनेट देखें और फिर कोशिश करें।",empty:"कुछ नहीं मिला। दूसरा शब्द आजमाएं।",per:"प्रति",avail:"उपलब्ध",call:"📞 फोन करें",s1:"1. अपना माल डालें",s2:"2. खरीदार आपको फोन करेंगे",s3:"3. कीमत आप तय करें। पैसा सीधे पाएं।",
+ foot:"अन्नदाता मार्केट। किसान सीधे खरीदारों को बेचते हैं।",lname:"आप क्या बेच रहे हैं?",ltype:"प्रकार",lprice:"कीमत (₹)",lunit:"किस इकाई में",lqty:"कितना है?",
+ lfarmer:"आपका नाम",lplace:"गांव",lphone:"फोन नंबर (10 अंक)",cancel:"रद्द करें",post:"डालें",done:"डाल दिया गया!",hi:"नमस्ते, मुझे आपका यह माल चाहिए:",
+ cat:{crops:"फसलें",fruits:"फल",veg:"सब्जियां",dairy:"डेयरी",seeds:"बीज और पौधे",tools:"उपकरण",other:"अन्य"},
+ unit:{kg:"किलो",quintal:"क्विंटल",litre:"लीटर",dozen:"दर्जन",piece:"नग"},sp:"hi-IN"}
+};
+const ICON={crops:"🌾",fruits:"🥭",veg:"🍅",dairy:"🥛",seeds:"🌱",tools:"🚜",other:"📦"};
+const SAMPLE=[
+ {name:{en:"Groundnut (pods)",te:"వేరుశనగ కాయలు",hi:"मूंगफली"},cat:"crops",price:68,unit:"kg",qty:"500 kg",farmer:"Ramana",place:"Kadiri",phone:"9000000001"},
+ {name:{en:"Banganapalli mangoes",te:"బంగినపల్లి మామిడి",hi:"बंगनपल्ली आम"},cat:"fruits",price:90,unit:"kg",qty:"300 kg",farmer:"Lakshmi",place:"Banganapalli",phone:"9000000002"},
+ {name:{en:"Turmeric, dried",te:"పసుపు కొమ్ములు",hi:"सूखी हल्दी"},cat:"crops",price:130,unit:"kg",qty:"250 kg",farmer:"Sudhakar",place:"Duggirala",phone:"9000000003"},
+ {name:{en:"Fresh tomatoes",te:"తాజా టమాటాలు",hi:"ताजे टमाटर"},cat:"veg",price:24,unit:"kg",qty:"400 kg",farmer:"Venkatesh",place:"Madanapalle",phone:"9000000004"},
+ {name:{en:"Desi cow ghee",te:"నాటు ఆవు నెయ్యి",hi:"देसी गाय का घी"},cat:"dairy",price:750,unit:"litre",qty:"40",farmer:"Padma",place:"Puttaparthi",phone:"9000000005"},
+ {name:{en:"Paddy seed",te:"వరి విత్తనాలు",hi:"धान का बीज"},cat:"seeds",price:55,unit:"kg",qty:"1000 kg",farmer:"Anjaneyulu",place:"Guntur",phone:"9000000006"},
+ {name:{en:"Used power tiller",te:"వాడిన పవర్ టిల్లర్",hi:"पुराना पावर टिलर"},cat:"tools",price:60000,unit:"piece",qty:"1",farmer:"Mohan",place:"Anantapur",phone:"9000000007"}
+];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+let items=[],cat="all",term="",lang="en",sb=null;
+try{lang=localStorage.getItem("polam-lang")||""}catch(e){}
+if(!T[lang]){const n=(navigator.language||"en").slice(0,2);lang=T[n]?n:"en"}
+const nm=i=>typeof i.name==="string"?i.name:(i.name[lang]||i.name.en);
+
+function chips(){
+ const t=T[lang];
+ $("chips").innerHTML=[["all",t.all],...Object.entries(t.cat).map(([k,v])=>[k,ICON[k]+" "+v])].map(([k,v])=>`<button class="chip" aria-pressed="${k===cat}" data-c="${k}">${esc(v)}</button>`).join("");
+}
+function render(){
+ const t=T[lang];
+ const list=items.filter(i=>(cat==="all"||i.cat===cat)&&(nm(i)+i.place+i.farmer).toLowerCase().includes(term));
+ $("grid").innerHTML=list.length?list.map(i=>`<article class="card"><div class="pic" aria-hidden="true">${ICON[i.cat]||"📦"}</div><div class="body">
+  <h3>${esc(nm(i))}</h3><div class="price">₹${Number(i.price).toLocaleString("en-IN")} <small>${t.per} ${esc(t.unit[i.unit]||i.unit)}</small></div>
+  <div class="meta">${esc(i.qty)} ${t.avail}<br>${esc(i.farmer)}, ${esc(i.place)}</div>
+  <div class="cta"><a class="call" href="tel:+91${esc(i.phone)}">${t.call}</a>
+  <a class="wa" href="https://wa.me/91${esc(i.phone)}?text=${encodeURIComponent(t.hi+" "+nm(i))}" target="_blank" rel="noopener">WhatsApp</a></div></div></article>`).join("")
+ :`<div class="empty">${items.length?t.empty:t.none}</div>`;
+}
+function setLang(l){
+ lang=l;try{localStorage.setItem("polam-lang",l)}catch(e){}
+ const t=T[l];document.documentElement.lang=l;
+ document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t[e.dataset.t]);
+ document.querySelectorAll("[data-p]").forEach(e=>e.placeholder=t[e.dataset.p]);
+ document.querySelectorAll(".langs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===l));
+ $("catsel").innerHTML=Object.entries(t.cat).map(([k,v])=>`<option value="${k}">${ICON[k]} ${esc(v)}</option>`).join("");
+ $("unitsel").innerHTML=Object.entries(t.unit).map(([k,v])=>`<option value="${k}">${esc(v)}</option>`).join("");
+ chips();render();
+}
+$("chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;cat=b.dataset.c;chips();render()});
+$("q").addEventListener("input",e=>{term=e.target.value.trim().toLowerCase();render()});
+document.querySelector(".langs").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setLang(b.dataset.l)});
+const dlg=$("dlg");
+$("sell").onclick=()=>dlg.showModal();
+$("cancel").onclick=()=>dlg.close();
+$("f").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const form=e.target;
+ const d=Object.fromEntries(new FormData(form));d.price=Number(d.price);
+ const ok=await save(d);
+ if(ok){dlg.close();form.reset();cat="all";term="";$("q").value="";chips();await load()}
+ toast(ok?T[lang].done:T[lang].fail);
+});
+function toast(m){const tt=$("toast");tt.textContent=m;tt.style.display="block";setTimeout(()=>tt.style.display="none",3000)}
+async function save(d){try{if(!sb)return false;const r=await sb.from("listings").insert(d);return !r.error}catch(e){return false}}
+async function load(){try{if(!sb)return;const r=await sb.from("listings").select("*").order("created_at",{ascending:false}).limit(200);if(!r.error&&r.data){items=r.data;render()}}catch(e){}}
+try{if(window.supabase&&!SUPABASE_KEY.startsWith("PASTE"))sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY)}catch(e){}
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(SR){
+ $("mic").hidden=false;
+ $("mic").onclick=()=>{
+  try{
+   const r=new SR();r.lang=T[lang].sp;r.interimResults=false;
+   $("mic").classList.add("on");
+   r.onresult=ev=>{const s=ev.results[0][0].transcript;$("q").value=s;term=s.trim().toLowerCase();render()};
+   r.onend=r.onerror=()=>$("mic").classList.remove("on");
+   r.start();
+  }catch(e){$("mic").classList.remove("on")}
+ };
+}
+setLang(lang);load();setInterval(load,30000);
+</script>
+</body>
+</html>
